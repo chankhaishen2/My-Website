@@ -12,22 +12,98 @@
             <ul>
                 <li><a href="index.html"><h3>Who is Khai Shen</h3></a></li>
                 <li><a href="myProjects.html"><h3>Khai Shen's Past Projects</h3></a></li>
-                <li><a href="myAIPlayground.html"><h3>Khai Shen's AI Playground</h3></a></li>
+                <li><a href="myAIPlayground.html"><h3>Khai Shen's Edge AI Playground</h3></a></li>
             </ul>
         </nav>
 
         <div class="Content">
-            <h1>Khai Shen's AI playground</h1>
+            <h1>Khai Shen's Edge AI playground</h1>
+
+            <p>Powered by onnxruntime-web (WASM), these interactive demos execute computer vision, acoustic signal processing, and constrained optimization models directly on the client device—demonstrating the same zero-latency, privacy-preserving edge inference architecture used for automated visual inspection, predictive equipment maintenance, and production scheduling in smart factories.</p>
 
             <div class="PlaygroundItem">
-                <h2>Garbage classification</h2>
-                <p>Upload a grabage photo and check whether the <b>MobileNetV2 classifier</b> correctly recognise it. Note that the model can only recognise only cupboard, glass, metal, paper, plastic and trash.</p>
-                <form action="classifyGarbage()">
+                <h2 id="garbageImageClassification">Garbage image classification</h2>
+                <p>Upload a garbage photo and check whether the <strong>MobileNetV2 classifier</strong> correctly recognises it. Runs locally in the browser via onnxruntime-web (WASM) for privacy-friendly waste sorting. Supported classes: cupboard, glass, metal, paper, plastic, and trash. The classification accuracy is 86.69%</p>
+                <a href="myProjects.html#garbageClassificationProject">Click to read more details</a>
+                <form action=>
                     <label for="garbageImage"><p>Upload photo: </p></label>
                     <input type="file" id="garbageImageInput" accept="image/*" required/>
                     <p id="garbageClassificationStatus">Loading ONNX model into browser memory...</p>
                     <img src="#" id="garbageImage" width="200px" height="200px" class="Image"/>
                     <div id="garbageClassificationResult"></div>
+                </form>
+            </div>
+
+            <div class="PlaygroundItem">
+                <h2 id="speechEmotionClassification">Speech emotion classification</h2>
+                <p>Upload a several seconds pre-recorded audio file and check whether the <strong>mel-spectrogram CNN classifier</strong> correctly recognises your emotion. Runs client-side in the browser via onnxruntime-web (WASM). Supported classes: anger, disgust, fear, happy, neutral, and sad. The classification accuracy is 70.91%.</p>
+                <a href="myProjects.html#speechEmotionClassificationProject">Click to read more details</a>
+                <form action>
+                    <label for="emotionClassificationInput"><p>Upload audio file: </p></label>
+                    <input type="file" id="emotionClassificationInput" accept="audio/*"/>
+                    <p id="emotionClassificationStatus">Loading ONNX model into browser memory...</p>
+                    <label for="spectrogramCanvas"><p>Mel spectrogram: </p></label>
+                    <canvas id="spectrogramCanvas" width="188" height="64"></canvas>
+                    <div id="emotionClassificationResult"></div>
+                </form>
+            </div>
+
+            <div class="PlaygroundItem">
+                <h2 id="studentSelfStudyAndSleepDurationOptimisation">Student self-study and sleep duration optimisation</h2>
+                <p>Fill in the form with a student's academic record, target score, and daily schedule constraints to optimise self-study and sleep hours using a <strong>continuous genetic algorithm and a stacking surrogate regressor</strong> (onnxruntime-web WASM). Intended to explore schedule trade-offs under constraints rather than exact grade prediction (the surrogate model mean absolute error is 8.516).</p>
+                <a href="myProjects.html#studentSelfStudyAndSleepDurationOptimisationProject">Click to read more details</a>
+                <p/>
+                <form id="studentInformationForm">
+                    <label for="selfStudy">Daily self-study duration: </label>
+                    <input type="number" min="0" max="9" step="1" name="selfStudyHour" required/>
+                    <label for="selfStudyHour"> hours </label>
+                    <input type="number" min="0" max="59" step="1" name="selfStudyMinute" required/>
+                    <label for="selfStudyMinute"> minutes</label><br/>
+                    <label for="attendancePercentage">Attendance percentage: </label>
+                    <input type="number" min="50" max="100" step="0.01" name="attendancePercentage" required/>
+                    <label for="attendancePercentage"> %</label><br/>
+                    <label for="sleep">Daily sleep duration: </label>
+                    <input type="number" min="4" max="9" step="1" name="sleepHour" required/>
+                    <label for="sleepHour"> hours </label>
+                    <input type="number" min="0" max="59" step="1" name="sleepMinute" required/>
+                    <label for="sleepMinute"> minutes</label><br/>
+                    <label for="assignmentScore">Assignment score (0-100): </label>
+                    <input type="number" min="0" max="100" step="0.5" name="assignmentScore" required/><br/>
+                    <label for="quizScore">Quiz score (0-100): </label>
+                    <input type="number" min="0" max="100" step="0.5" name="quizScore" required/><br/>
+                    <label for="midtermScore">Mid-term score (0-100): </label>
+                    <input type="number" min="0" max="100" step="0.5" name="midtermScore" required/><br/>
+                    <label for="previousGPA">Previous semester grade point average (GPA) (0-10): </label>
+                    <input type="number" min="0" max="10" step="0.01" name="previousGPA" required/><br/>
+                    <label for="previousBacklog">Number of previous backlogs (up to 5): </label>
+                    <input type="number" min="0" max="5" step="1" name="previousBacklog" required/><br/>
+                    <label for="internetAccess">Has internet access: </label>
+                    <input type="radio" name="internetAccess" value="yes" required/>
+                    <label for="yes">Yes </label>
+                    <input type="radio" name="internetAccess" value="no" required/>
+                    <label for="no">No</label><br/>
+                    <label for="extracurricular">Weekly extra-curricular activity duration: </label>
+                    <input type="number" min="0" max="19" step="1" name="extracurricularHour" required/>
+                    <label for="extracurricularHour"> hours </label>
+                    <input type="number" min="0" max="59" step="1" name="extracurricularMinute" required/>
+                    <label for="extracurricularMinute"> minutes</label><br/>
+                    <label for="durationOnRoad">Daily commute duration: </label>
+                    <input type="number" min="0" max="4" step="1" name="onRoadHour" required/>
+                    <label for="onRoadHour"> hours </label>
+                    <input type="number" min="0" max="59" step="1" name="onRoadMinute" required/>
+                    <label for="onRoadMinute"> minutes</label><br/>
+                    <label for="familyTime">Daily family or social time: </label>
+                    <input type="number" min="0" max="7" step="1" name="familyTimeHour" required/>
+                    <label for="familyHour"> hours </label>
+                    <input type="number" min="0" max="59" step="1" name="familyMinute" required/>
+                    <label for="familyMinute"> minutes</label><br/>
+                    <label for="targetFinalExaminationScore">Target final examination score: </label>
+                    <input type="number" min="0" max="100" step="0.1" name="targetFinalExaminationScore"/>
+                    <input type="submit" value="Predict final examnination score and optimize self-study and sleep duration"/>
+                    <p id="studentFinalExamRegressorStatus">Loading ONNX model into browser memory...</p>
+                    <label for="convergenceGraphCanvas"><p>Convergence graph: </p></label>
+                    <canvas id="convergenceGraphCanvas" width="300" height="100"></canvas>
+                    <div id="studentOptimisationResult"></div>
                 </form>
             </div>
         </div>
@@ -44,22 +120,22 @@
         const MEAN = [0.485, 0.456, 0.406];
         const STD = [0.229, 0.224, 0.225];
 
-        let session = null;
+        let session_garbage_classifier = null;
 
         // Initialize ONNX Runtime Session
-        async function loadModel() {
+        async function loadGarbageModel() {
             try {
                 // Uses WebAssembly (WASM) execution provider in browser
-                session = await ort.InferenceSession.create('https://raw.githubusercontent.com/chankhaishen2/Garbage-Image-Classification/main/MobileNetV2.onnx', {
+                session_garbage_classifier = await ort.InferenceSession.create('https://raw.githubusercontent.com/chankhaishen2/Garbage-Image-Classification/main/MobileNetV2.onnx', {
                     executionProviders: ['wasm']
                 });
                 document.getElementById('garbageClassificationStatus').innerText = 'The model is loaded';
                 document.getElementById('garbageImageInput').disabled = false;
-                console.log('Model loaded')
+                console.log('Garbage classification model loaded')
             } catch (err) {
                 document.getElementById('garbageClassificationStatus').innerText = 'Failed to load model';
                 console.error(err);
-                console.log(erroe.message)
+                console.log(err.message)
             }
         }
 
@@ -123,13 +199,13 @@
                 const inputTensor = preprocessImage(imgElement);
 
                 // Match the input node name assigned during PyTorch ONNX export
-                const inputName = session.inputNames[0]; 
+                const inputName = session_garbage_classifier.inputNames[0]; 
                 const feeds = {};
                 feeds[inputName] = inputTensor;
 
                 // Run model inference in browser
-                const outputMap = await session.run(feeds);
-                const outputTensor = outputMap[session.outputNames[0]];
+                const outputMap = await session_garbage_classifier.run(feeds);
+                const outputTensor = outputMap[session_garbage_classifier.outputNames[0]];
                 const rawLogits = Array.from(outputTensor.data);
 
                 // Find ArgMax (Predicted Index)
@@ -157,7 +233,583 @@
         });
 
         // Load model when page finishes loading
-        loadModel();
+        loadGarbageModel();
+    </script>
+
+    <!-- Load Meyda (for processing audio) via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/meyda@5.6.3/dist/web/meyda.min.js"></script>
+
+    <script>
+        console.log(Meyda);
+
+        const EMOTION = ["Anger", "Disgust", "Fear", "Happy", "Neutral", "Sad"];
+        let session_emotion_classifier = null;
+
+        // Initialize ONNX Runtime Session
+        async function loadSpeechEmotionModel() {
+            try {
+                // Uses WebAssembly (WASM) execution provider in browser
+                session_emotion_classifier = await ort.InferenceSession.create('https://raw.githubusercontent.com/chankhaishen2/Speech-Emotion-Recognition-using-Classical-Machine-Learning-and-Convolutional-Neural-Network/main/final_emotion_cnn_2.onnx', {
+                    executionProviders: ['wasm']
+                });
+                document.getElementById('emotionClassificationStatus').innerText = 'The model is loaded';
+                document.getElementById('emotionClassificationInput').disabled = false;
+                console.log('Speech emotion classification model loaded')
+            } catch (err) {
+                document.getElementById('emotionClassificationStatus').innerText = 'Failed to load model';
+                console.error(err);
+                console.log(err.message)
+            }
+        }
+
+        // Function to resample any AudioBuffer to 16kHz mono & pad/crop to 3.0s (48,000 samples)
+        async function prepareAudio16k(audioBuffer) {
+            const targetSr = 16000;
+            const targetLen = targetSr * 3; // 48,000 samples
+            const offlineCtx = new OfflineAudioContext(1, Math.ceil(audioBuffer.duration * targetSr), targetSr);
+            const source = offlineCtx.createBufferSource();
+            source.buffer = audioBuffer;
+            source.connect(offlineCtx.destination);
+            source.start();
+            const rendered = await offlineCtx.startRendering();
+            let signal = rendered.getChannelData(0);
+
+            if (signal.length < targetLen) {
+                const padded = new Float32Array(targetLen);
+                padded.set(signal);
+                return padded;
+            } else {
+                const start = Math.floor((signal.length - targetLen) / 2);  // Divide by 2 makes sure the selected audio slice is the one at the centre of the longer original audio
+                return signal.slice(start, start + targetLen);
+            }
+        }
+
+        // Function to draw Spectrogram on Canvas
+        function drawSpectrogram(data, nMels, nFrames) {
+            const ctx = document.getElementById("spectrogramCanvas").getContext("2d");
+            for (let t = 0; t < nFrames; t++) {
+                for (let m = 0; m < nMels; m++) {
+                    const val = Math.min(Math.max(data[m * nFrames + t], 0), 1);
+                    ctx.fillStyle = `hsl(${(1 - val) * 240}, 100%, ${val * 55}%)`;  // hue: low value blue, high value red; saturation 100%; lightness 0%-55%
+                    ctx.fillRect(t, nMels - 1 - m, 1, 1);   // nMels - 1 - m: vertical axis y=0 is at top, so subtract m place lower frequency at bottom
+                }
+            }
+        }
+
+        // Function to extract 64x188 Log-Mel Spectrogram matching Python
+        function computeLogMel(signal) {
+            const bufferSize = 512, hopSize = 256, nMels = 64, targetFrames = 188;
+            Meyda.sampleRate = 16000;
+            Meyda.bufferSize = bufferSize;
+            Meyda.melBands = nMels;
+
+            const frames = [];
+            for (let start = 0; start + bufferSize <= signal.length && frames.length < targetFrames; start += hopSize) {
+                const frame = signal.slice(start, start + bufferSize);
+                const bands = Meyda.extract("melBands", frame);
+                if (bands) frames.push(bands);
+            }
+            while (frames.length < targetFrames) frames.push(new Array(nMels).fill(0));
+
+            // Convert to dB (ref=1.0) and scale (log_mel + 40) / 40
+            // Tensor shape expected by Keras ONNX: [1, 64, 188, 1]
+            const tensorData = new Float32Array(1 * nMels * targetFrames * 1);
+            for (let m = 0; m < nMels; m++) {
+                for (let t = 0; t < targetFrames; t++) {
+                    const power = Math.max(frames[t][m], 1e-10);
+                    const db = 10 * Math.log10(power);
+                    const scaled = (db + 40.0) / 40.0;  // Log mel is -40 to 0, add 40 shifts it to 0 to 40, and divide by 4 normalise it
+                    tensorData[m * targetFrames + t] = scaled;
+                }
+            }
+            drawSpectrogram(tensorData, nMels, targetFrames);
+            return tensorData;
+        }
+
+        // Function to run ONNX Inference & Render Probabilities
+        async function predictEmotion(audioBuffer) {
+            if (!session_emotion_classifier) return;
+            document.getElementById("emotionClassificationResult").innerText = "Classifying...";
+            
+            const startTime = performance.now()
+            const signal = await prepareAudio16k(audioBuffer);
+            const tensorData = computeLogMel(signal);
+
+            const inputName = session_emotion_classifier.inputNames[0];
+            const tensor = new ort.Tensor("float32", tensorData, [1, 64, 188, 1]);
+            const output = await session_emotion_classifier.run({ [inputName]: tensor });
+            const probs = output[session_emotion_classifier.outputNames[0]].data;
+
+            let maxIdx = 0;
+            let maxProb = probs[0];
+
+            for (let i = 1; i < probs.length; i++) {
+                if (probs[i] > maxProb) {
+                    maxProb = probs[i];
+                    maxIdx = i;
+                }
+            }
+
+            const endTime = performance.now();
+            const latency = (endTime - startTime).toFixed(2);
+            const predictedClass = EMOTION[maxIdx] || `Class ${maxIdx}`;
+
+            document.getElementById('emotionClassificationResult').innerHTML = 
+                `Predicted: <strong>${predictedClass}</strong><br>` +
+                `Probability: <strong>${(maxProb*100).toFixed(2)}%</strong><br>` + 
+                `Inference time: <strong>${latency} millisecond</strong>`;
+        }
+
+        // File Upload Handler
+        document.getElementById("emotionClassificationInput").addEventListener("change", async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const arrayBuf = await file.arrayBuffer();
+            const audioCtx = new AudioContext();
+            const audioBuf = await audioCtx.decodeAudioData(arrayBuf);
+            
+            if (!session_emotion_classifier) return;
+            document.getElementById("emotionClassificationResult").innerText = "Classifying...";
+            
+            const startTime = performance.now()
+            const signal = await prepareAudio16k(audioBuf);
+            const tensorData = computeLogMel(signal);
+
+            const inputName = session_emotion_classifier.inputNames[0];
+            const tensor = new ort.Tensor("float32", tensorData, [1, 64, 188, 1]);
+            const output = await session_emotion_classifier.run({ [inputName]: tensor });
+            const probs = output[session_emotion_classifier.outputNames[0]].data;
+
+            let maxIdx = 0;
+            let maxProb = probs[0];
+
+            for (let i = 1; i < probs.length; i++) {
+                if (probs[i] > maxProb) {
+                    maxProb = probs[i];
+                    maxIdx = i;
+                }
+            }
+
+            const endTime = performance.now();
+            const latency = (endTime - startTime).toFixed(2);
+            const predictedClass = EMOTION[maxIdx] || `Class ${maxIdx}`;
+
+            document.getElementById('emotionClassificationResult').innerHTML = 
+                `Predicted: <strong>${predictedClass}</strong><br>` +
+                `Probability: <strong>${(maxProb*100).toFixed(2)}%</strong><br>` + 
+                `Inference time: <strong>${latency} millisecond</strong>`;
+        });
+
+        loadSpeechEmotionModel()
+    </script>
+
+    <script>
+        // Initialize ONNX Runtime Session
+        async function loadFinalExamScoreRegressionModel() {
+            try {
+                // Uses WebAssembly (WASM) execution provider in browser
+                session_final_exam_score_regressor = await ort.InferenceSession.create('https://raw.githubusercontent.com/chankhaishen2/Student-Self-Study-And-Sleep-Duration-Optimisation-Using-Genetic-Algorithm-and-Surrogate-Regressor/main/stacking_regressor.onnx', {
+                    executionProviders: ['wasm']
+                });
+                document.getElementById('studentFinalExamRegressorStatus').innerText = 'The model is loaded';
+                console.log('Final exam regression model loaded')
+            } catch (err) {
+                document.getElementById('studentFinalExamRegressorStatus').innerText = 'Failed to load model';
+                console.error(err);
+                console.log(err.message)
+            }
+        }
+
+        // Function to evaluate population
+        async function evaluatePopulation(session, population, fixedFeatures, constraints) {
+            const N = population.length;
+
+            // Build [N, 1] tensors matching the Python feature_values dictionary
+            const feeds = {
+                study_hours_per_day: new ort.Tensor('float32', Float32Array.from(population, ind => ind[0]), [N, 1]),
+                sleep_hours_per_day: new ort.Tensor('float32', Float32Array.from(population, ind => ind[1]), [N, 1]),
+                attendance_percentage: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.attendance_percentage), [N, 1]),
+                assignment_score: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.assignment_score), [N, 1]),
+                quiz_score: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.quiz_score), [N, 1]),
+                midterm_score: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.midterm_score), [N, 1]),
+                previous_gpa: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.previous_gpa), [N, 1]),
+                previous_backlogs: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.previous_backlogs), [N, 1]),
+                internet_access: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.internet_access), [N, 1]),
+                extracurricular_hours: new ort.Tensor('float32', new Float32Array(N).fill(fixedFeatures.extracurricular_hours), [N, 1]),
+            };
+
+            const results = await session.run(feeds);
+            const outputName = session.outputNames[0];
+            const predictions = results[outputName].data; // Float32Array / Float64Array of length N
+
+            // Checking
+            //console.log("ONNX inputNames:", session.inputNames);
+            //console.log("ONNX outputNames:", session.outputNames);
+            //console.log("fixedFeatures:", fixedFeatures);
+            //console.log("constraints:", constraints);
+            //console.log("sample predictions:", Array.from(predictions).slice(0, 5));
+
+            const effectiveSchoolHours = (fixedFeatures.attendance_percentage / 100.0) * 7.0;
+            const availableBudget = Math.max(0.0, 24.0 - constraints.hours_on_road - constraints.family_hours);
+
+            return population.map((ind, i) => {
+                const studyVal = ind[0];
+                const sleepVal = ind[1];
+                const pred = Number(predictions[i]);
+
+                const dailyTotal = effectiveSchoolHours + studyVal + sleepVal + (fixedFeatures.extracurricular_hours / 7.0);
+                const excessHours = Math.max(0.0, dailyTotal - availableBudget);
+
+                const changeStudy = Math.abs(studyVal - fixedFeatures.study_hours_per_day);
+                const changeSleep = Math.abs(sleepVal - fixedFeatures.sleep_hours_per_day);
+                const scoreShortfall = Math.max(0.0, constraints.target_score - pred);
+                const sleepDeficit = Math.max(0.0, 6.5 - sleepVal);
+                const overstudyExcess = Math.max(0.0, studyVal - 8.0);
+
+                const fitness =
+                    7.5 * scoreShortfall +
+                    3.0 * (changeStudy + changeSleep) +
+                    8.0 * sleepDeficit +
+                    6.0 * overstudyExcess +
+                    10.0 * excessHours;
+
+                return { genes: [...ind], fitness: fitness, predictedScore: pred };
+            });
+        }
+
+        const BOUND_LOW = [0.5, 4.0];
+        const BOUND_UP = [10.0, 10.0];
+
+        function clamp(val, low, high) {
+            return Math.min(high, Math.max(low, val));
+        }
+
+        // Equivalent to DEAP tools.selTournament (minimization)
+        function selectTournament(evaluatedPop, tournsize = 3) {
+            let best = null;
+            for (let i = 0; i < tournsize; i++) {
+                const candidate = evaluatedPop[Math.floor(Math.random() * evaluatedPop.length)];
+                if (!best || candidate.fitness < best.fitness) {
+                    best = candidate;
+                }
+            }
+            return [...best.genes];     // Return a new copy of the array (not referenced to original)
+        }
+
+        // Equivalent to DEAP tools.cxSimulatedBinaryBounded
+        function cxSimulatedBinaryBounded(ind1, ind2, eta = 20.0) {
+            for (let i = 0; i < ind1.length; i++) {
+                if (Math.random() <= 0.5 && Math.abs(ind1[i] - ind2[i]) > 1e-14) {
+                    const x1 = Math.min(ind1[i], ind2[i]);
+                    const x2 = Math.max(ind1[i], ind2[i]);
+                    const xl = BOUND_LOW[i];
+                    const xu = BOUND_UP[i];
+                    const rand = Math.random();
+
+                    let beta = 1.0 + (2.0 * (x1 - xl)) / (x2 - x1);
+                    let alpha = 2.0 - Math.pow(beta, -(eta + 1.0));     // Child closer to parent if eta is larger
+                    let betaq = rand <= 1.0 / alpha
+                        ? Math.pow(rand * alpha, 1.0 / (eta + 1.0))     // Child closer to each other than the two parents if rand <= 1/alpha
+                        : Math.pow(1.0 / (2.0 - rand * alpha), 1.0 / (eta + 1.0));  // Else, child is further to each other than the two parents
+                    let c1 = 0.5 * (x1 + x2 - betaq * (x2 - x1));
+
+                    beta = 1.0 + (2.0 * (xu - x2)) / (x2 - x1);
+                    alpha = 2.0 - Math.pow(beta, -(eta + 1.0));
+                    betaq = rand <= 1.0 / alpha
+                        ? Math.pow(rand * alpha, 1.0 / (eta + 1.0))
+                        : Math.pow(1.0 / (2.0 - rand * alpha), 1.0 / (eta + 1.0));
+                    let c2 = 0.5 * (x1 + x2 + betaq * (x2 - x1));
+
+                    c1 = clamp(c1, xl, xu);
+                    c2 = clamp(c2, xl, xu);
+
+                    if (Math.random() <= 0.5) {
+                        ind1[i] = c2;
+                        ind2[i] = c1;
+                    } else {
+                        ind1[i] = c1;
+                        ind2[i] = c2;
+                    }
+                }
+            }
+        }
+
+        // Equivalent to DEAP tools.mutPolynomialBounded
+        function mutPolynomialBounded(ind, eta = 20.0, indpb = 0.5) {
+            for (let i = 0; i < ind.length; i++) {
+                if (Math.random() <= indpb) {
+                    const x = ind[i];
+                    const xl = BOUND_LOW[i];
+                    const xu = BOUND_UP[i];
+                    const delta1 = (x - xl) / (xu - xl);
+                    const delta2 = (xu - x) / (xu - xl);
+                    const rand = Math.random();
+                    const mutPow = 1.0 / (eta + 1.0);
+
+                    let deltaq;
+                    if (rand < 0.5) {
+                        const xy = 1.0 - delta1;
+                        const val = 2.0 * rand + (1.0 - 2.0 * rand) * Math.pow(xy, eta + 1.0);
+                        deltaq = Math.pow(val, mutPow) - 1.0;
+                    } else {
+                        const xy = 1.0 - delta2;
+                        const val = 2.0 * (1.0 - rand) + 2.0 * (rand - 0.5) * Math.pow(xy, eta + 1.0);
+                        deltaq = 1.0 - Math.pow(val, mutPow);
+                    }
+
+                    ind[i] = clamp(x + deltaq * (xu - xl), xl, xu);
+                }
+            }
+        }
+
+        // Function to run the geentic algorithm
+        async function runGeneticAlgorithm(session, fixedFeatures, constraints, config = {}) {
+            const {
+                popSize = 100,
+                pCrossover = 0.95,
+                pMutation = 0.50,
+                maxGenerations = 150,
+                tournsize = 3,
+                eta = 20.0,
+                onProgress = null,
+            } = config;
+
+            // Initialize population
+            let population = Array.from({ length: popSize }, () => [
+                BOUND_LOW[0] + Math.random() * (BOUND_UP[0] - BOUND_LOW[0]),
+                BOUND_LOW[1] + Math.random() * (BOUND_UP[1] - BOUND_LOW[1]),
+            ]);
+
+            let evaluated = await evaluatePopulation(session, population, fixedFeatures, constraints);
+            let hallOfFame = evaluated.reduce((best, cur) => (cur.fitness < best.fitness ? cur : best));    // .reduce compares the list one by one and return the best
+            const history = [];
+
+            // Evolution generations
+            for (let gen = 1; gen <= maxGenerations; gen++) {
+                const offspring = Array.from({ length: popSize }, () => selectTournament(evaluated, tournsize));
+
+                for (let i = 0; i < offspring.length - 1; i += 2) {
+                    if (Math.random() < pCrossover) {
+                        cxSimulatedBinaryBounded(offspring[i], offspring[i + 1], eta);
+                    }
+                }
+
+                for (let i = 0; i < offspring.length; i++) {
+                    if (Math.random() < pMutation) {
+                        mutPolynomialBounded(offspring[i], eta, 0.5);
+                    }
+                }
+
+                evaluated = await evaluatePopulation(session, offspring, fixedFeatures, constraints);
+
+                let genMin = Infinity;
+                let genSum = 0;
+                for (const item of evaluated) {
+                    genSum += item.fitness;
+                    if (item.fitness < genMin) genMin = item.fitness;
+                    if (item.fitness < hallOfFame.fitness) hallOfFame = { ...item, genes: [...item.genes]};
+                }
+
+                history.push({ gen, min: genMin, avg: genSum / popSize });
+
+                if (onProgress && gen % 15 === 0) {
+                    onProgress(gen, maxGenerations, hallOfFame, history);
+                    await new Promise(r => setTimeout(r, 0)); // Keep UI responsive
+                }
+            }
+
+            return { best: hallOfFame, history };
+        }
+
+        // Function to draw convergence graph
+        function drawConvergenceGraph(canvas, history, currentGen = null, maxGenerations = null) {
+            if (!canvas || !history || history.length === 0) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+
+            const pad = { top: 28, right: 16, bottom: 28, left: 48 };
+            const plotW = Math.max(10, width - pad.left - pad.right);
+            const plotH = Math.max(10, height - pad.top - pad.bottom);
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Background
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, width, height);
+
+            // Compute Y bounds across both min and avg fitness
+            let minVal = Infinity;
+            let maxVal = -Infinity;
+            for (const pt of history) {
+                if (pt.min < minVal) minVal = pt.min;
+                if (pt.avg < minVal) minVal = pt.avg;
+                if (pt.min > maxVal) maxVal = pt.min;
+                if (pt.avg > maxVal) maxVal = pt.avg;
+            }
+            if (minVal === maxVal) {
+                minVal -= 1;
+                maxVal += 1;
+            } else {
+                const margin = (maxVal - minVal) * 0.08;
+                minVal -= margin;
+                maxVal += margin;
+            }
+
+            const totalGens = maxGenerations || history[history.length - 1].gen || history.length;
+
+            const toX = (gen) => pad.left + ((gen - 1) / Math.max(1, totalGens - 1)) * plotW;
+            const toY = (val) => pad.top + (1 - (val - minVal) / (maxVal - minVal)) * plotH;
+
+            // Horizontal grid lines & Y labels
+            ctx.font = '11px sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            const ticks = 4;
+            for (let i = 0; i <= ticks; i++) {
+                const val = minVal + (i / ticks) * (maxVal - minVal);
+                const y = toY(val);
+
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(width - pad.right, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(val.toFixed(1), pad.left - 6, y);
+            }
+
+            // X-axis label
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = '#94a3b8';
+            const genLabel = currentGen !== null && maxGenerations !== null
+                ? `Gen ${currentGen}/${maxGenerations}`
+                : `Gen ${history[history.length - 1].gen}`;
+            ctx.fillText(genLabel, pad.left + plotW / 2, height - 16);
+
+            // Helper to draw a series line
+            const drawSeries = (key, strokeColor, lineWidth = 2) => {
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = lineWidth;
+                ctx.beginPath();
+                history.forEach((pt, idx) => {
+                    const x = toX(pt.gen);
+                    const y = toY(pt[key]);
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            };
+
+            drawSeries('avg', '#38bdf8', 1.75); // Average fitness (sky blue)
+            drawSeries('min', '#22c55e', 2.25); // Best / min fitness (green)
+
+            // Legend in top-left
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.font = '11px sans-serif';
+
+            ctx.fillStyle = '#22c55e';
+            ctx.fillRect(pad.left, 10, 12, 3);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText('Best (Min)', pad.left + 16, 11.5);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(pad.left + 92, 10, 12, 3);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText('Avg', pad.left + 108, 11.5);
+        }
+
+        // Run student final examination score regression and student self-study and sleep duration optimisatio
+        document.getElementById("studentInformationForm").addEventListener('submit', async (event)=>{
+            // Stop the browser from reloading/navigating to a new page
+            event.preventDefault(); 
+
+            // Get form data
+            const formData = new FormData(document.getElementById("studentInformationForm"));
+            const selfStudyHour = Number(formData.get('selfStudyHour'));
+            const selfStudyMinute = Number(formData.get('selfStudyMinute'));
+            const selfStudyDuration = selfStudyHour + selfStudyMinute/60;
+            const attendancePercentage = Number(formData.get('attendancePercentage'));
+            const sleepHour = Number(formData.get('sleepHour'));
+            const sleepMinute = Number(formData.get('sleepMinute'));
+            const sleepDuration = sleepHour + sleepMinute/60;
+            const assignmentScore = Number(formData.get('assignmentScore'));
+            const quizScore = Number(formData.get('quizScore'));
+            const midtermScore = Number(formData.get('midtermScore'));
+            const previousGPA = Number(formData.get('previousGPA'));
+            const previousBacklog = Number(formData.get('previousBacklog'));
+            const internetAccess = formData.get('internetAccess') == 'yes' ? 1 : 0;
+            const extracurricularHour = Number(formData.get('extracurricularHour'));
+            const extracurricularMinute = Number(formData.get('extracurricularMinute'));
+            const extracurricularDuration = extracurricularHour + extracurricularMinute/60;
+            const onRoadHour = Number(formData.get('onRoadHour'));
+            const onRoadMinute = Number(formData.get('onRoadMinute'));
+            const onRoadDuration = onRoadHour + onRoadMinute/60;
+            const familyHour = Number(formData.get('familyHour'));
+            const familyMinute = Number(formData.get('familyMinute'));
+            const familyDuration = familyHour + familyMinute/60;
+            const targetFinalExaminationScore = Number(formData.get('targetFinalExaminationScore'));
+
+            const fixedFeatures = {
+                study_hours_per_day: selfStudyDuration,
+                sleep_hours_per_day: sleepDuration,
+                attendance_percentage: attendancePercentage,
+                assignment_score: assignmentScore,
+                quiz_score: quizScore,
+                midterm_score: midtermScore,
+                previous_gpa: previousGPA,
+                previous_backlogs: previousBacklog,
+                internet_access: internetAccess,
+                extracurricular_hours: extracurricularDuration
+            }
+
+            const constraints = {
+                target_score: targetFinalExaminationScore,
+                hours_on_road: onRoadDuration,
+                family_hours: familyDuration
+            }
+
+            const chartCanvas = document.getElementById('convergenceGraphCanvas');
+
+            // Run genetic algorithm optimisation
+            const startTime = performance.now();
+
+            const result = await runGeneticAlgorithm(session_final_exam_score_regressor, fixedFeatures, constraints, {
+                onProgress: (gen, maxGens, best, hist) => {
+                    drawConvergenceGraph(chartCanvas, hist, gen, maxGens);
+                },
+            });
+
+            // Final draw so the last generation is always shown even if maxGenerations % 15 !== 0
+            drawConvergenceGraph(chartCanvas, result.history, result.history.length, result.history.length);
+
+            const endTime = performance.now();
+            const latency = (endTime - startTime).toFixed(2);
+
+            // Get the optimised values
+            const predictedFinalExamScore = result.best.predictedScore;
+            const minimumFitness = result.best.fitness;
+            const optimalSelfStudyDuration = result.best.genes[0];
+            const optimalSelfStudyHour = Math.floor(optimalSelfStudyDuration);
+            const optimalSelfStudyMinute = Math.round((optimalSelfStudyDuration - optimalSelfStudyHour) * 60);
+            const optimalSleepDuration = result.best.genes[1];
+            const optimalSleepHour = Math.floor(optimalSleepDuration);
+            const optimalSleepMinute = Math.round((optimalSleepDuration - optimalSleepHour) * 60);
+
+            document.getElementById('studentOptimisationResult').innerHTML = 
+                `Optimal self study duration: <strong>${optimalSelfStudyHour} hours ${optimalSelfStudyMinute} minutes</strong><br>` +
+                `Optimal sleep duration: <strong>${optimalSleepHour} hours ${optimalSleepMinute} minutes</strong><br>` +
+                `Predicted final examination score: <strong>${predictedFinalExamScore.toFixed(2)}</strong><br>` + 
+                `Minimum fitness: <strong>${minimumFitness.toFixed(2)}</strong><br>` +
+                `Inference time: <strong>${latency} millisecond</strong>`;
+        });
+
+        loadFinalExamScoreRegressionModel();
     </script>
 
 </html>

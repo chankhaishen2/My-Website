@@ -12,7 +12,7 @@
             <ul>
                 <li><a href="index.html"><h3>Who is Khai Shen</h3></a></li>
                 <li><a href="myProjects.html"><h3>Khai Shen's Past Projects</h3></a></li>
-                <li><a href="myAIPlayground.html"><h3>Khai Shen's AI Playground</h3></a></li>
+                <li><a href="myAIPlayground.html"><h3>Khai Shen's Edge AI Playground</h3></a></li>
             </ul>
         </nav>
 
@@ -24,6 +24,7 @@
                 <h3>Name: Chan Khai Shen</h3>
                 <h3>Year of Birth: 2000</h3>
                 <h3>Languages (Spoken and Written): Chinese, Malay, English</h3>
+                <p>I am a Master of Computer Science candidate at Universiti Sains Malaysia (CGPA 3.91) specializing in artificial intelligence, low-latency model optimization, and scalable edge/cloud deployment. My research focuses on building efficient, explainable deep learning systems—cutting transformer inference latency by over 40% and explanation plausibility by over 0.8% without sacrificing classification performance and explanation faithfulness. Combining strong foundations in Python, PyTorch, C++, ONNX Runtime, and Docker, I build production-ready tabular, vision, acoustic, and NLP pipelines engineered for real-time industrial and smart manufacturing environments.</p>
                 <br/>
                 <hr/>
             </div>
@@ -43,7 +44,7 @@
                         <tr>
                             <td>Expected year of graduation: 2027</td>
                             <td>Master of Computer Science</td>
-                            <td>Current CGPA: 3.93</td>
+                            <td>Current CGPA: 3.91</td>
                             <td>Universiti Sains Malaysia</td>
                         </tr>
 
@@ -124,67 +125,102 @@
 
                 <table>
                     <thead>
-                        <th>Subfield</th>
-                        <th>Project Title</th>
+                        <th>Domain</th>
+                        <th>Project Title & Engineering Focus</th>
                     </thead>
 
                     <tbody>
+                        <!--
                         <tr>
-                            <td>Natural Language Processing</td>
-                            <td>Sentiment Classification of Patient Medication Feedback Text using Sentiment Lexicon, Bag of Words anf Term Frequency-Inverse Document Frequency</td>
+                            <td>Low-Latency NLP, Explainable AI & Cloud MLOps</td>
+                            <td>
+                                <strong>EmoRA-ATL: Low-Latency, Explainable Multilingual Hate Speech Classification (Master's Dissertation)</strong><br/>
+                                Proposed a two-phase hybrid emotion- and rationale-aware adaptive transfer learning method using distilled transformers (multilingual DistilBERT and MiniLM) in PyTorch. Reduced inference latency by 42.2%-45.3% relative to standard BERT while retaining >99% classification performance and improving explanation plausibility by 0.81%-1.61% relative to existing adaptive transfer learning method, architected for serverless inference via AWS Lambda.
+                                <br/><strong>Work In Progress</strong>
+                            </td>
+                        </tr>
+                        -->
+
+                        <tr>
+                            <td>Edge AI & ONNX Runtime Deployment</td>
+                            <td>
+                                <strong>Edge Inference Suite (Vision, Audio & Optimization)</strong><br/>
+                                Converted and deployed three neural and optimization models — MobileNetV2 visual sorting (86.69% accuracy), Mel-Spectrogram CNN acoustic classification (70.91% accuracy), and a Genetic Algorithm with a stacking surrogate regressor — for zero-latency local execution via onnxruntime-web (WASM).<br/>
+                                <a href="myAIPlayground.html">Click to see my edge AI playground</a>
+                                
+                                <div class="SingleLineContainer">
+                                    <button class="LinkButton">
+                                        <a href="https://github.com/chankhaishen2/Garbage-Image-Classification"><p>Visual Sorting Code</p></a>
+                                    </button>
+                                    <button class="LinkButton">
+                                        <a href="https://github.com/chankhaishen2/Speech-Emotion-Recognition-using-Classical-Machine-Learning-and-Convolutional-Neural-Network"><p>Mel-Spectrogram CNN Code</p></a>
+                                    </button>
+                                    <button class="LinkButton">
+                                        <a href="https://github.com/chankhaishen2/Student-Self-Study-And-Sleep-Duration-Optimisation-Using-Genetic-Algorithm-and-Surrogate-Regressor"><p>Genetic Algorithm Code</p></a>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
 
                         <tr>
-                            <td>Speech Analytics</td>
-                            <td>An Applied Study of Speech Emotion Classification Using Mel Frequency Cepstral Coefficient Features and Classical Machine Learning Models</td>
+                            <td>High-Performance Parallel Computing</td>
+                            <td>
+                                <strong>C++ Parallel Processing Benchmark</strong><br/>
+                                Engineered shared-memory and distributed-memory parallel workloads in C++ using OpenMP and MPI on Linux to accelerate compute-intensive tasks and minimize execution latency.
+                            
+                                <div class="SingleLineContainer">
+                                    <button class="LinkButton">
+                                        <a href="https://github.com/chankhaishen2/Parallel-and-Distributed-Programming-Coursework"><p>Code</p></a>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
 
                         <tr>
-                            <td>Computer Vision</td>
-                            <td>Classification of Sunflower Blooming Stages Using Inception V3 (Transfer Learning)</td>
-                        </tr>
-
-                        <tr>
-                            <td>Tabular Machine Learning</td>
-                            <td>Prediction of Heart Attack Risk based on Health Record and Daily Habits: Comparison of Machine Learning Algorithms, Feature Selection and Ensemble learning</td>
-                        </tr>
-
-                        <tr>
-                            <td>Website Development</td>
-                            <td>An Electronic Commerce Website for a Book Shop using Express.js Server with Customer Churn Prediction using Neural Network</td>
+                            <td>Full-Stack Software & Predictive ML</td>
+                            <td>
+                                <strong>E-Commerce Platform with Integrated Neural Churn Prediction (Bachelor's Final Year Project)</strong><br/>
+                                Developed a full-stack Express.js and MongoDB REST API application featuring an embedded neural network for real-time customer churn scoring and secure authentication.
+                            
+                                <div class="SingleLineContainer">
+                                    <button class="LinkButton">
+                                        <a href="https://github.com/chankhaishen2/Electronic-Commerce-Book-Shop-and-Customer-Churn-Prediction"><p>Code</p></a>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
     
             <div class="Table">
-                <h2>Skills</h2>
+                <h2>Technical Skills</h2>
     
                 <table>
                     <thead>
                         <th>Domain</th>
-                        <th>Skill</th>
+                        <th>Core Competencies & Technologies</th>
                     </thead>
     
                     <tbody>
                         <tr>
-                            <td>Web Development</td>
-                            <td>Javascript, HTML, CSS, MERN Stack, REST API, Visual Studio Code, Postman, Express.js, React.js, NodeMailer.js</td>
+                            <td>AI & Deep Learning</td>
+                            <td>Python, PyTorch, TensorFlow, Keras, Scikit-Learn, Computer Vision (CNNs, Transfer Learning, Image Preprocessing), Natural Language Processing (Text Classification, Embeddings, Explainable AI), Signal Processing (MFCC, Spectrograms), Classical ML & Ensembles</td>
                         </tr>
 
                         <tr>
-                            <td>Web Security</td>
-                            <td>Basic Authentication, JSON Web Token, Access Control, Password Hashing, Password-Based Key Derivation Function 2 (PBKDF2) Algorithm</td>
+                            <td>Edge Inference & High-Performance Computing</td>
+                            <td>C, C++, ONNX Runtime, Parallel & Distributed Computing (OpenMP, MPI, MapReduce), Linux</td>
                         </tr>
 
                         <tr>
-                            <td>Database</td>
-                            <td>Oracle, MySQL, MongoDB, CassandraDB, Aggregate Query, View, Config Table</td>
+                            <td>MLOps, Cloud & Backend Systems</td>
+                            <td>Docker, Docker Compose, REST APIs, Node.js / Express.js, Authentication & Security (JWT, RBAC, PBKDF2)</td>
                         </tr>
 
                         <tr>
-                            <td>Android Development</td>
-                            <td>Java, XML, Android Studio, MIT App Inventor (Block-Based Programming Lsnguage)</td>
+                            <td>Data Engineering & Analytics</td>
+                            <td>SQL (MySQL, Oracle), NoSQL (MongoDB, CassandraDB), Database Schema Design, Power BI, Google Data Studio, R</td>
                         </tr>
 
                         <tr>
@@ -193,73 +229,8 @@
                         </tr>
 
                         <tr>
-                            <td>Graph</td>
-                            <td>Breadth First Search, Depth First Search, Finding Minimum Spanning Tree (Kruskal's Algorithm, Prim-Jarnik's Algorithm, Baruvka's Algorithm), Finding Shortest Path (Djikstra's Algorithm, Bellman-Ford Algorithm, Directed Acyclic Graph (Involving Topological Sorting), All pairs (Floyd-Warshall Algorithm)), Finding Maximum Flow (Ford-Fulkerson Algorithm), Computing Bi-connected Components (Using Auxiliary Graph), Directed Acyclic Graph (Checking Strong Connectivity, Computing Transitive Closure (Floyd-Warshall Algorithm), Topological Sorting)</td>
-                        </tr>
-
-                        <tr>
-                            <td>Algorithm</td>
-                            <td>Sorting(Quick Sort, Merge Sort, Bubble Sort, Heap Sort), String Matching (Knuth-Morris-Pratt Algorithm, Boyer Moore Algorithm) Greedy Algorithm (Coin Changing Problem, Optimal Sequential Storage Order Problem, Fractional Knapsack Problem, Computing Huffman Code), Divide and Conquer (Time Complexity Analysis (Substitution Method, Master Theorem), Multiplication of Polynomial (More Efficient), Matrix Multiplication (More Efficient: Strassen Algorithm), Closest Pair Problem), Dynamic Programming (Coin Changing Problem, Assembly Line Scheduling Problem, Minimum Edit Distance (Levenshtein Distance), Optimal Parenthesisation of Chained matrix Multiplicaion, 0-1 Knapsack Problem), Backtracking Algorithm (Sum of Subset Problem, N-Queens Problem, Convex Hull Problem (Graham Scan)), Branch and Bound (0-1 Knapsack Problem), Randomized Algorithms (Generating Random Permutation (Fisher and Yate's Algorithm), Coupon Collection Problem, Stable Marriage Problem (Gale-Shapeley Algorithm), Computing Minimum Cut of Graph (Karger's Algorithm))</td>
-                        </tr>
-                        
-                        <tr>
-                            <td>Data Analytics</td>
-                            <td>R, R Studio, Chart.js, Google Data Studio, Power BI, Pie Chart, Stacked Bar Chart, Pivot Table</td>
-                        </tr>
-                    
-                        <tr>
-                            <td>Artificial Intelligence</td>
-                            <td>Python, Jupyter Notebook, Scikit Learn, Tensor Flow, Keras, R, R Studio, Silhouette width</td>
-                        </tr>
-
-                        <tr>
-                            <td>Data Pre-Processing</td>
-                            <td>Data Cleansing, Data Transformation (One-Hot Encoding, Min-Max Scaler, Standard Scaler, Ordinal Encoding, Label Encoding)</td>
-                        </tr>
-
-                        <tr>
-                            <td>Data Visualization</td>
-                            <td>Boxplots, Histogram, Mean, Median, Quartiles, Range, Minimum Value, Maximum Value</td>
-                        </tr>
-
-                        <tr>
-                            <td>Machine Learning Algorithm</td>
-                            <td>Linear Regression, Logistic Regression, Artificial Neural Network (Feedforward), K-Means Clustering, Convolutional Neural Network, Recurrent Neural Network, Hierarchical Clustering (Agglomerative), Association Rule Mining, Apiori Algorithm, Competitive Learning, Reinforcement Learning (Q-Learning), K Nearest Neighbour, Naive Bayes, Bayesian Belief Network, Decision Tree, Support Vector Machine</td>
-                        </tr>
-
-                        <tr>
-                            <td>Ensemble</td>
-                            <td>Bagging, Boosting (AdaBoost), Hard Voting, Soft Voting, Stacking</td>
-                        </tr>
-
-                        <tr>
-                            <td>Dimensionality Reduction</td>
-                            <td>Principal Component Analysis, Factor Analysis, Variance Threshold, Correlation Coefficient, ANOVA Test, Chi Squared Test, Information Gain (Mutual Information), Wrapper (Forward and Backward)</td>
-                        </tr>
-
-                        <tr>
-                            <td>Computational Intelligence</td>
-                            <td>Evolutionary Computation, Genetic Algorithm, Combinatorial Optimisation, Multi-objective Optimisation, Ant Colony Optimisation, Bee Colony Optimisation, Fuzzy Logic, Mamdani Inference, Sugeno Inference</td>
-                        </tr>
-
-                        <tr>
-                            <td>Computer Vision</td>
-                            <td>Image Classification, Dataset Preparation (Labelling for Classification), Normalization, Convolutional Neural Network, Transfer Learning, Inception V3</td>
-                        </tr>
-
-                        <tr>
-                            <td>Natural Language Processing</td>
-                            <td>Sentiment Analysis, Tokenization, Lemmatisation, Part-Of-Speech Tagging, Stemming, Lowercasing, URL/HTML/Puctuation Removal, Stop-Word Removal, Bag Of Words, Term Frequency-Inverse Document Frequency, Word Indexing, Recurrent Neural Network, N-gram Language Model, Word Embedding, Word Sense Disambiguation, Constituency Parsing, Dependency Parsing, Sentiment Lexicon</td>
-                        </tr>
-
-                        <tr>
-                            <td>Speech Analytics</td>
-                            <td>Speech Emotion Recognition, Spectrogram, Mel Frequency Cepstral Coefficient, Automatic Speech Recognition, Text to Speech (Speech Synthesis)</td>
-                        </tr>
-                        
-                        <tr>
-                            <td>Parallel and Distributed Programming (Linux)</td>
-                            <td>Map Reduce, Docker, Docker Compose, Containerization, Virtualization, C, C++, OpenMP, MPI, OpenMP (Sections, Critical, Atomic, Single, Master, Barrier, Variable (Private, Shared, First Private, Last Private), For (Reduction, Scheduling (Dynamic, Static))), MPI (Receive and Send (Blocking, Non-Blocking))</td>
+                            <td>Optimization & Computational Intelligence</td>
+                            <td>Combinatorial & Multi-Objective Optimization, Evolutionary & Genetic Algorithms, Fuzzy Logic</td>
                         </tr>
                     </tbody>
                 </table>

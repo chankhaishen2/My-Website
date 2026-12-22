@@ -144,6 +144,26 @@
     font-size: 20px;
 }
 
+.PlaygroundItem label {
+    font-size: 20px;
+}
+
+.PlaygroundItem input {
+    background-color: #9f9e89;
+}
+
+.PlaygroundItem input[type="submit"] {
+    background-color: #bba774;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
 .Image {
     display: none;
+}
+
+.Content p {
+    font-size: 20px;
+    color: #251f2e;
 }
