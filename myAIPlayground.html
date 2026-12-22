@@ -23,7 +23,7 @@
 
             <div class="PlaygroundItem">
                 <h2 id="garbageImageClassification">Garbage image classification</h2>
-                <p>Upload a garbage photo and check whether the <strong>MobileNetV2 classifier</strong> correctly recognises it. Runs locally in the browser via onnxruntime-web (WASM) for privacy-friendly waste sorting. Supported classes: cupboard, glass, metal, paper, plastic, and trash. The classification accuracy is 86.69%</p>
+                <p>Upload a garbage photo and check whether the <strong>MobileNetV2 classifier</strong> correctly recognises it. Runs locally in the browser via onnxruntime-web (WASM) for privacy-friendly waste sorting. Supported classes: cardboard, glass, metal, paper, plastic, and trash. The classification accuracy is 86.69%</p>
                 <a href="myProjects.html#garbageClassificationProject">Click to read more details</a>
                 <form action=>
                     <label for="garbageImage"><p>Upload photo: </p></label>
@@ -99,7 +99,7 @@
                     <label for="familyMinute"> minutes</label><br/>
                     <label for="targetFinalExaminationScore">Target final examination score: </label>
                     <input type="number" min="0" max="100" step="0.1" name="targetFinalExaminationScore"/><br/>
-                    <input type="submit" value="Predict final examnination score and optimize self-study and sleep duration"/>
+                    <input type="submit" value="Predict final examination score and optimize self-study and sleep duration"/>
                     <p id="studentFinalExamRegressorStatus">Loading ONNX model into browser memory...</p>
                     <label for="convergenceGraphCanvas"><p>Convergence graph: </p></label>
                     <canvas id="convergenceGraphCanvas" width="300" height="100"></canvas>
